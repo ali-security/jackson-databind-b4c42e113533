@@ -85,6 +85,19 @@ public class UnwrappedCreatorViewBypass5969And5971Test extends DatabindTestUtil
     /**********************************************************************
      */
 
+    // [databind#5971]
+    @Test
+    public void beanCreatorPropViewHonoredWithUnwrapped() throws Exception {
+        String json = a2q("{'name':'alice','role':'ADMIN','x':1,'y':2,'city':'NY'}");
+        Bean b = MAPPER.readerFor(Bean.class).withView(PublicV.class).readValue(json);
+        assertEquals("alice", b.name);
+        assertEquals("NY", b.city);
+        assertNotNull(b.location);
+        assertEquals(1, b.location.x);
+        assertEquals(2, b.location.y);
+        assertNull(b.role, "creator property 'role' should be hidden by active view");
+    }
+
     // [databind#5969]
     @Test
     public void beanRegularPropViewHonoredWithUnwrapped() throws Exception {
@@ -114,6 +127,19 @@ public class UnwrappedCreatorViewBypass5969And5971Test extends DatabindTestUtil
     /* Builder-based
     /**********************************************************************
      */
+
+    // [databind#5971]
+    @Test
+    public void builderCreatorPropViewHonoredWithUnwrapped() throws Exception {
+        String json = a2q("{'name':'alice','role':'ADMIN','x':1,'y':2,'city':'NY'}");
+        Account a = MAPPER.readerFor(Account.class).withView(PublicV.class).readValue(json);
+        assertEquals("alice", a.name);
+        assertEquals("NY", a.city);
+        assertNotNull(a.location);
+        assertEquals(1, a.location.x);
+        assertEquals(2, a.location.y);
+        assertNull(a.role, "creator property 'role' should be hidden by active view");
+    }
 
     // [databind#5969]
     @Test
